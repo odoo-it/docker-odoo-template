@@ -53,6 +53,8 @@ repos:
     rev: v10.1.0
     hooks:
       - id: pylint_odoo
+        # Only lint our own addons
+        files: ^addons/
 
   - repo: https://github.com/rstcheck/rstcheck
     rev: v6.3.1
