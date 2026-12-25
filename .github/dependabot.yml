@@ -1,0 +1,24 @@
+version: 2
+updates:
+  # Workflows of this repository and of the generated projects
+  - package-ecosystem: github-actions
+    directories:
+      - /
+      - /src
+    schedule:
+      interval: weekly
+    groups:
+      github-actions:
+        patterns:
+          - "*"
+  # Hooks of this repository and of the generated projects
+  - package-ecosystem: pre-commit
+    directories:
+      - /
+      - /src
+    schedule:
+      interval: weekly
+    groups:
+      pre-commit:
+        patterns:
+          - "*"
