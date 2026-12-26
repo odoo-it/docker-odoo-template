@@ -1,4 +1,4 @@
-FROM ghcr.io/odoo-it/docker-odoo:{{ odoo_version }}-latest
+FROM ghcr.io/odoo-it/docker-odoo:{{ odoo_version }}.{{ docker_odoo_version }}
 
 # Install project requirements
 RUN --mount=type=bind,src=requirements.txt,dst=$RESOURCES/requirements.txt \

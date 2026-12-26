@@ -6,9 +6,9 @@ import yaml
 from copier.main import run_copy
 
 TEMPLATE_PATH = Path(__file__).parent.parent
-ODOO_VERSIONS = yaml.safe_load((TEMPLATE_PATH / "copier.yml").read_text())[
-    "odoo_version"
-]["choices"]
+COPIER_CONFIG = yaml.safe_load((TEMPLATE_PATH / "copier.yml").read_text())
+ODOO_VERSIONS = COPIER_CONFIG["odoo_version"]["choices"]
+DOCKER_ODOO_VERSION = COPIER_CONFIG["docker_odoo_version"]["default"]
 
 
 class TestCopier(TestCase):
@@ -31,7 +31,7 @@ class TestCopier(TestCase):
                 self.assertTrue((path / "README.md").is_file())
                 self.assertTrue((path / "requirements.txt").is_file())
                 self.assertIn(
-                    f"docker-odoo:{odoo_version}-latest",
+                    f"FROM ghcr.io/odoo-it/docker-odoo:{odoo_version}.{DOCKER_ODOO_VERSION}\n",
                     (path / "Dockerfile").read_text(),
                 )
                 self.assertIn(
