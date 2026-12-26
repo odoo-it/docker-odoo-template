@@ -20,6 +20,13 @@ odoo_version:
     - 20.0
   help: Which Odoo version will the project use?
 
+# Release of the docker-odoo base image, pinned in the generated Dockerfile.
+# Not asked nor stored in the answers file: bump it here on each docker-odoo release.
+docker_odoo_version:
+  type: str
+  default: "3.6.1"
+  when: false
+
 project_slug:
   type: str
   help:
